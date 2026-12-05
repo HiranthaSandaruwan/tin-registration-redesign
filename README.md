@@ -107,6 +107,14 @@ Then open http://localhost:8000.
 
 **Out of scope:** other IRD services such as tax returns and payments, company and other registration types, processing inside the IRD, a phone layout and full Sinhala and Tamil content.
 
+## Future work
+
+- A responsive phone layout, since the current registration form is cut off on mobile.
+- Full Sinhala and Tamil content, written and reviewed by native speakers.
+- Integration with IRD systems for status tracking, PIN requests and the My IRD account.
+- Prefilling name and address from the NIC through the Department for Registration of Persons.
+- Card sorting to validate service groups, and testing with older, rural and screen reader users.
+
 ## Credits
 
 Group project for IS 2211 UI/UX Design, University of Colombo School of Computing, 2026. Repository maintained by S.A.H.S. Lakshan (Hirantha Sandaruwan).
