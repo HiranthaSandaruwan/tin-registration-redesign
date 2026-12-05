@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRD TIN Services Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#8F2D3B; --header:#7B1E2C; --primary-tint:#FFDADC; --on-tint:#5E1220;
+  --bg:#FFF8F7; --white:#FFFFFF; --text:#22191A; --text-2:#534344; --line:#E8D6D6; --border:#857374;
+  --surface-low:#FFF0F0; --surface:#FBEAEA; --banner:#22191A;
+  --success:#2E6B3A; --success-tint:#C8EDCF; --warning:#7A5900; --warning-tint:#FFE08A; --error:#BA1A1A; --error-tint:#FFDAD6;
+  --focus:#FFBF47;
+  --cat-tin:#FFDADC; --cat-tin-on:#8F2D3B; --cat-returns:#D6E3FF; --cat-returns-on:#1D4F91; --cat-pay:#C8EDCF; --cat-pay-on:#2E6B3A;
+  --cat-cert:#FFE7A8; --cat-cert-on:#7A5900; --cat-vat:#C2EDE8; --cat-vat-on:#00695F; --cat-employ:#E5DEFF; --cat-employ-on:#4F3F99;
+  --cat-appeal:#FFDBC9; --cat-appeal-on:#8A4A20; --cat-tax:#ECE0E1; --cat-tax-on:#4D4446;
+  --shadow:0 1px 3px rgba(34,25,26,.10),0 2px 8px rgba(34,25,26,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Noto Sans","Noto Sans Sinhala","Noto Sans Tamil",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5}
+a{color:var(--primary);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+footer a{text-decoration:underline;font-weight:400}
+.tile:hover,.cat:hover,.help:hover,.btn:hover,nav.main a:hover,.drop a:hover,.logo:hover,.hlink:hover,.signin:hover,.results a:hover,.svc a:hover{text-decoration:none}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 5px var(--text)}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+.narrow{max-width:760px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* banner and header */
+header.top{background:var(--header);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:20px;min-height:100px}
+.logo{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none}
+.logo .seal{width:44px;height:44px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}
+.logo strong{display:block;font-size:18px;white-space:nowrap}
+.hlink,.signin,.lang button{white-space:nowrap}
+header.top .wrap{gap:14px}
+.logo small{opacity:.9;font-size:13px}
+.spacer{flex:1}
+.hlink{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+.hlink:hover{background:rgba(255,255,255,.12)}
+.bellwrap{position:relative}
+.bell{position:relative;width:44px;height:40px;border-radius:20px;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.bell:hover,.bell[aria-expanded="true"]{background:rgba(255,255,255,.16)}
+.bell[disabled]{cursor:default;background:rgba(255,255,255,.16)}
+.badge{position:absolute;top:3px;right:6px;background:#FFD24D;color:var(--text);font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.drop{position:absolute;right:0;top:48px;width:400px;background:#fff;color:var(--text);border-radius:16px;box-shadow:0 8px 28px rgba(34,25,26,.22);z-index:50;overflow:hidden}
+.drop .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.drop .dh strong{font-size:18px}
+.pill{background:var(--primary-tint);color:var(--on-tint);font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+.drop a.item{display:block;padding:12px 20px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.drop a.item:hover{background:var(--surface-low)}
+.drop .meta{font-size:12px;color:var(--text-2)}
+.drop .meta.imp{color:var(--primary)}
+.drop .title{font-weight:600}
+.drop a.all{display:flex;align-items:center;gap:6px;padding:14px 20px;font-weight:600;text-decoration:none}
+.lang{display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;background:transparent;color:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--primary);font-weight:700}
+.signin{display:flex;align-items:center;gap:6px;color:#fff;border:1.5px solid rgba(255,255,255,.8);border-radius:8px;padding:7px 14px;text-decoration:none;font-weight:600}
+.signin:hover{background:rgba(255,255,255,.12)}
+nav.main{background:#fff;border-bottom:1px solid var(--line)}
+nav.main ul{display:flex;justify-content:center;gap:4px;list-style:none;margin:0;padding:0}
+nav.main a{display:flex;align-items:center;gap:6px;padding:12px 14px;color:var(--text);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav.main a:hover{background:var(--surface-low)}
+nav.main a[aria-current="page"]{color:var(--primary);border-bottom-color:var(--primary)}
+
+/* page */
+main{min-height:60vh;padding:28px 0 56px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;margin-bottom:18px}
+.crumbs a{font-weight:600;text-decoration:none}
+.crumbs svg{width:16px;height:16px}
+h1{font-size:32px;line-height:1.25;margin:0 0 10px}
+h2{font-size:22px;margin:28px 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+.lead{font-size:18px;color:var(--text-2);margin:0 0 20px}
+.muted{color:var(--text-2)}
+.small{font-size:14px}
+.card{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:24px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;border:1.5px solid var(--primary);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{background:#7A2331}
+.btn.secondary{background:#fff;color:var(--primary)}
+.btn.secondary:hover{background:var(--surface-low)}
+.btn[disabled],.btn[aria-disabled="true"]{background:#E6DCDC;border-color:#E6DCDC;color:#8A7B7C;cursor:not-allowed}
+.btnrow{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btnrow.split{justify-content:space-between}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;color:var(--primary);background:none;border:0;padding:0;cursor:pointer}
+.link:hover{text-decoration:underline}
+
+/* home */
+.hero{position:relative;background:#311 url("assets/lotus.jpg") center 35%/cover;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,23,26,.80),rgba(77,20,31,.62) 55%,rgba(122,31,43,.25))}
+.hero .wrap{position:relative;padding:64px 24px 72px;text-align:center}
+.hero h1{font-size:40px;margin-bottom:22px}
+.search{position:relative;max-width:720px;margin:0 auto}
+.search input{width:100%;height:56px;border-radius:28px;border:0;padding:0 24px 0 52px;font-size:17px;color:var(--text)}
+.search svg{position:absolute;left:20px;top:18px;color:var(--text-2)}
+.results{position:absolute;left:0;right:0;top:62px;background:#fff;color:var(--text);border-radius:16px;box-shadow:0 8px 28px rgba(34,25,26,.25);text-align:left;overflow:hidden;z-index:40;max-height:360px;overflow-y:auto}
+.results a,.results div{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.results a:hover{background:var(--surface-low)}
+.results .off{color:var(--text-2)}
+.results .tag{font-size:12px;color:var(--text-2);white-space:nowrap}
+.tile{display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:20px;text-decoration:none;color:var(--text);min-height:132px;transition:box-shadow .15s,transform .15s}
+a.tile:hover{box-shadow:0 4px 16px rgba(34,25,26,.18);transform:translateY(-1px)}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--cat-tin);color:var(--cat-tin-on)}
+.tile .ic svg{width:24px;height:24px}
+.tile strong{font-size:17px}
+.cat{display:flex;align-items:center;gap:12px;border-radius:16px;padding:16px;text-decoration:none;color:var(--text);font-weight:600}
+.cat .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.6)}
+a.cat:hover{filter:brightness(.97);box-shadow:var(--shadow)}
+.cat.static{cursor:default}
+.secthead{display:flex;justify-content:space-between;align-items:baseline}
+.news a,.news div{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.news .d{color:var(--text-2);width:60px;flex:none;font-size:14px;padding-top:2px}
+.help{display:flex;align-items:center;gap:14px;background:var(--surface-low);border-radius:16px;padding:16px;text-decoration:none;color:var(--text)}
+.help:hover{background:var(--surface)}
+.help .ic{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--primary)}
+
+/* forms */
+.field{margin:0 0 20px}
+.field label,.field .lbl{display:block;font-weight:600;margin-bottom:2px}
+.field label.chip{display:flex;align-items:center;font-weight:400;margin:0;line-height:1.3}
+.field label.opt{display:flex;font-weight:400;margin:0}
+.hint{display:block;font-size:14px;color:var(--text-2);margin-bottom:6px}
+.field input[type=text],.field input[type=email],.field input[type=tel],.field input[type=password],.field select{width:100%;max-width:560px;height:48px;border:1.5px solid var(--border);border-radius:4px;padding:0 12px;background:#fff;color:var(--text)}
+.field.err input,.field.err select{border-color:var(--error);border-width:2px}
+.field .msg{display:none;align-items:flex-start;gap:6px;color:var(--error);font-size:14px;font-weight:600;margin-top:6px}
+.field.err .msg{display:flex}
+.errsum{border:3px solid var(--error);border-radius:12px;background:#fff;padding:18px 20px;margin:0 0 24px}
+.errsum h2{margin:0 0 8px;font-size:18px;color:var(--error);display:flex;gap:8px;align-items:center}
+.errsum ul{margin:0;padding-left:20px}
+.errsum a{color:var(--error);font-weight:600}
+.choices{display:flex;gap:12px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:8px;padding:10px 16px;cursor:pointer;background:#fff}
+.chip:has(input:checked){border-color:var(--primary);background:var(--primary-tint)}
+.chip input{accent-color:var(--primary);width:18px;height:18px;margin:0}
+.opt{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--border)}
+.opt:has(input:checked){border:2px solid var(--primary);background:var(--primary-tint)}
+.opt input{accent-color:var(--primary);width:20px;height:20px;margin:2px 0 0}
+.opt.disabled{background:var(--surface);cursor:not-allowed;border-color:transparent}
+.opt strong{display:block}
+.upload{display:flex;gap:14px;align-items:center;border:1.5px dashed var(--border);border-radius:12px;padding:16px;background:#fff}
+.upload.ok{border:2px solid var(--success);background:var(--success-tint)}
+.upload.bad{border:2px solid var(--error)}
+.upload .grow{flex:1}
+.upload input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn{border:1.5px solid var(--primary);color:var(--primary);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;background:#fff;white-space:nowrap}
+
+/* progress */
+.progress{margin:0 0 24px}
+.progress .lbl{font-weight:600;font-size:15px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.steps li{list-style:none;font-size:13px;color:var(--text-2)}
+.steps li::before{content:"";display:block;height:6px;border-radius:3px;background:#EAD9DA;margin-bottom:6px}
+.steps li.done::before{background:var(--success)} .steps li.cur::before{background:var(--primary)}
+.steps li.cur{color:var(--text);font-weight:700}
+.steps{padding:0;margin:0}
+
+/* notices, panels */
+.note{display:flex;gap:12px;border-radius:12px;padding:14px 16px;background:var(--surface-low)}
+.note.info{background:#E7EEFF} .note.warn{background:var(--warning-tint)} .note.ok{background:var(--success-tint)}
+.note svg{margin-top:2px}
+.rowkv{display:grid;grid-template-columns:200px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rowkv:last-child{border-bottom:0}
+.rowkv dt{color:var(--text-2)} .rowkv dd{margin:0;font-weight:600}
+.revsec{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:20px 24px;margin-bottom:16px}
+.revsec .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ack{font-size:36px;font-weight:700;letter-spacing:.06em;color:var(--primary)}
+.ok-ic{width:56px;height:56px;border-radius:50%;background:var(--success-tint);color:var(--success);display:grid;place-items:center;margin-bottom:12px}
+.ok-ic svg{width:30px;height:30px}
+.nums{counter-reset:n;list-style:none;padding:0;margin:0}
+.nums li{display:flex;gap:12px;margin:0 0 12px}
+.nums li::before{counter-increment:n;content:counter(n);width:28px;height:28px;flex:none;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.stage{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.stage .dot{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;background:#EAD9DA;color:var(--text-2)}
+.stage.done .dot{background:var(--success);color:#fff} .stage.cur .dot{background:var(--primary);color:#fff}
+.tag2{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--surface);color:var(--text-2)}
+.tag2.imp{background:#fff;color:var(--text)}
+.notice{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:20px 24px;margin-bottom:16px}
+.notice.important{background:var(--warning-tint)}
+.svc{border-radius:16px;padding:22px 24px}
+.svc h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:19px}
+.svc ul{list-style:none;margin:0;padding:0}
+.svc li{font-size:16px}
+.svc li a{display:flex;justify-content:space-between;align-items:center;padding:9px 0;color:var(--primary)}
+.svc li a:hover{color:#6A1E2A}
+.svc li .off{display:block;padding:9px 0;color:var(--text)}
+.svc .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff}
+.twocol{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
+.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkitem{display:flex;gap:10px;background:#fff;border-radius:12px;padding:12px 14px}
+.checkitem svg{color:var(--success);margin-top:2px}
+.stepchips{display:flex;flex-wrap:wrap;gap:8px}
+.stepchips span{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:999px;padding:6px 14px 6px 6px;font-weight:600;font-size:14px}
+.stepchips i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:12px}
+.panel{position:sticky;top:16px}
+.panel a.hl{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:600;text-decoration:none}
+.recordcard{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:18px 22px;margin-bottom:20px}
+.addrbox{background:var(--surface-low);border-radius:16px;padding:22px 24px;margin-top:16px}
+dialog{border:0;border-radius:28px;padding:28px;max-width:480px;width:calc(100% - 32px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(34,25,26,.45)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;padding:12px 20px;border-radius:12px;z-index:90;font-size:15px}
+
+/* footer */
+footer{background:var(--text);color:#fff;margin-top:24px}
+footer .main{display:grid;grid-template-columns:360px 1fr 200px 200px;gap:48px;padding:48px 24px 40px}
+footer h2{font-size:16px;margin:0 0 14px}
+footer .tint{color:var(--primary-tint);font-size:14px}
+footer img{width:100%;height:208px;object-fit:cover;border-radius:12px;display:block}
+footer .row{display:flex;gap:10px;margin:0 0 14px}
+footer .row svg{color:var(--primary-tint);margin-top:2px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:0 0 12px}
+footer a{color:#fff}
+
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,1fr)} .g3,.twocol,.checkgrid{grid-template-columns:1fr}
+  footer .main{grid-template-columns:1fr}
+  header.top .wrap{flex-wrap:wrap;padding:12px 24px}
+  nav.main ul{overflow-x:auto;justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top"><div class="wrap" id="hdr"></div></header>
+<nav class="main" aria-label="Main"><ul id="nav"></ul></nav>
+<main id="app" tabindex="-1"></main>
+<footer id="ftr"></footer>
+<script>
+/* ---------------- icons ---------------- */
+const P={
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+ bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ personadd:'<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>',
+ badge:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 14h3"/>',
+ pending:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ key:'<circle cx="7.5" cy="12" r="3.5"/><path d="M11 12h10M18 12v3M21 12v2"/>',
+ desc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
+ verified:'<path d="M12 3l2.5 2 3.2-.3.7 3.1 2.6 1.9-1.4 2.9 1.4 2.9-2.6 1.9-.7 3.1-3.2-.3L12 21l-2.5-2-3.2.3-.7-3.1L3 14.3l1.4-2.9L3 8.6l2.6-1.9.7-3.1 3.2.3z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/>',
+ store:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>',
+ work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+ gavel:'<path d="M14 4l6 6M11 7l6 6M8.5 9.5l6 6M4 20l7-7"/>',
+ bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ news:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ checkc:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+ error:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+ upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+ file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+ close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'
+};
+const I=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------------- state ---------------- */
+const blank={type:'',nic:'200567812345',name:'Nimali Perera',initials:'N. Perera',dob:'26/06/2005',gender:'Female',letters:'Sinhala',local:'',street:'24 Temple Road',area:'Nugegoda',town:'Nugegoda',postal:'10250',district:'Colombo',ds:'Kotte',gn:'',livehere:'yes',mobile:'0771234567',email:'nimali.test@example.com',phone:'',purpose:'TAX PURPOSE',business:'no',bizname:'',biznature:'',bank:'',acct:'',nicfile:'nic_both_sides.pdf',prooffile:'',ack:'',signedTin:''};
+const DEMO_VERSION=2;
+let S; try{S=JSON.parse(sessionStorage.getItem('tinDemo'));if(!S||S.v!==DEMO_VERSION)S={...blank,v:DEMO_VERSION};}catch(e){S={...blank,v:DEMO_VERSION}}
+const save=()=>{try{sessionStorage.setItem('tinDemo',JSON.stringify(S))}catch(e){}};
+let returnToReview=false, pinRec=null;
+
+const TEST={nicNew:'200567812345',nicOld:'199512345678',mobile:'0771234567',code:'123456',ack:'26112900123',tin:'123456789',tinNoEmail:'987654321',email:'nimali.test@example.com'};
+const NOTICES=[
+ {date:'5 Nov 2026',tag:'Important',title:'TIN certificate needed from 1 April 2027',text:'You need a TIN certificate to open a bank account and for 7 other transactions. IRD notice SEC/PN/IT/2026/06.',link:['Do I need a TIN?','intro'],imp:true},
+ {date:'29 Nov 2026',tag:'Returns',title:'Furnishing Returns of Income, Y/A 2025/2026',text:'Notice to taxpayers on sending returns of income for the year of assessment 2025/2026.'},
+ {date:'20 Nov 2026',tag:'Returns',title:'Filing of Return of Income, Y/A 2025/2026',text:'Notice on Income Tax returns for IIT, PIT and CIT.'},
+ {date:'27 Dec 2023',tag:'TIN',title:'Everyone aged 18 or over must register',text:'Register for a TIN. The penalty for not registering can be up to Rs. 50,000.',link:['Register for a TIN','intro']}
+];
+const GROUPS=[
+ ['TIN and registration','tin','personadd',[['Register for a TIN','intro'],['Find my TIN','find'],['Check application status','status'],['Get a PIN','pin'],'Verify a TIN certificate','Register for a tax type','Change your taxpayer details','Change tax type details','Authorise staff or a tax agent','Register as a tax agent','Guide to Registration and Update']],
+ ['Tax returns','returns','desc',['e-File Tax Return','Guide to File Individual Return of Income Online','Filing of return guides','Schedules','Tools']],
+ ['Payments and refunds','pay','pay',['How to Pay Taxes Online','Pay with a paying slip','Payment Voucher Number','Tax Payments','How to obtain a Tax Refund','VAT Refund Procedure','Release of Terminal Benefits']],
+ ['Certificates','cert','verified',['Verify Authenticity of Certificate','Tax Residency Certificates','Overseas Remittance and Tax Clearance','Issuing of Privilege Cards','Approved Charity']],
+ ['VAT and business','vat','store',['Who should register for VAT','Submit Invoices via WEB API','List of cancelled VAT','Inactive VAT List','SVAT Scheme','Tourist VAT Refund Scheme','TVRS Authorized Retailers','Policy Changes over the years','Economic Activity Codes']],
+ ['Employers','employ','work',['Employer Responsibilities (PAYE)','PAYE Tax Tables','APIT Tables']],
+ ['Appeals and reporting','appeal','gavel',['Administrative Review, Appeal and Objection','Tax Evasion Reporting Form']],
+ ['Taxes','tax','bank',['Income Tax (IT)','Pay As You Earn (PAYE)','Value Added Tax (VAT)','Social Security Contribution Levy (SSCL)','Capital Gain Tax (CGT)','Stamp Duty (SD)','Betting and Gaming Levy (B&GL)','Share Transaction Levy (STL)','Nation Building Tax (NBT)','Economic Service Charge (ESC)','Construction Industry Guarantee Fund Levy (CIGFL)']],
+ ['Dates and rates','tax','pending',['Tax Calendar','Upcoming Due Dates','Tax Chart','Tax Rate Table','Exchange rates','Statistics']],
+ ['Forms and guides','returns','file',['Forms and Returns','Quick Guides','Overview and Quick Guides','e-Learning','Guide to Taxpayers','Taxpayer Charter']],
+ ['Laws and rulings','appeal','gavel',['Acts','Gazette','Circulars','Interpretations and Rulings','Public Rulings']],
+ ['News and reports','employ','news',[['News/Notices','notices'],'Alerts And Announcements','Latest Content','Advertisements','Annual Performance Report','VAT Compliance Improvement Plans','International Relations']],
+ ['Help and contact','pay','help',[['FAQs','faq'],['Contact Us','contact'],'Call Centre','Track Call Centre Query','Taxpayer Services Unit','Metropolitan and Regional Offices','Feedback']],
+ ['About IRD','cert','info',[['Vision & Mission','info'],'Our Strategic Goals','Organization Chart','History of Inland Revenue','Units Organisation','Units & Services','Other Government Links']]
+];
+
+/* ---------------- shell ---------------- */
+const NAV=[['Home','home','home'],['Services','services'],['TIN services','tin'],['Taxes','services'],['Forms and guides','services'],['News','notices'],['Help','faq','help']];
+const SECTION={home:'Home',services:'Services',tin:'TIN services',intro:'TIN services',type:'TIN services',step1:'TIN services',step2:'TIN services',step3:'TIN services',step4:'TIN services',review:'TIN services',submitted:'TIN services',find:'TIN services',code:'TIN services',nocode:'TIN services',yourtin:'TIN services',status:'TIN services',statusresult:'TIN services',pin:'TIN services',pinrecord:'TIN services',pinsent:'TIN services',pinpost:'TIN services',faq:'Help',notices:'News'};
+let route='home', dropOpen=false, lang='English';
+
+function renderHeader(){
+  const onNotices=route==='notices';
+  document.getElementById('hdr').innerHTML=`
+   <a class="logo" href="#home" aria-label="Inland Revenue Department, home"><span class="seal">IRD</span><span><strong>Inland Revenue Department</strong><small>Sri Lanka, redesign concept</small></span></a>
+   <span class="spacer"></span>
+   <a class="hlink" href="#info">${I('info')}Information</a>
+   <a class="hlink" href="#contact">${I('phone')}Contact</a>
+   <div class="bellwrap">
+     <button class="bell" id="bell" aria-label="Notifications, 3 new" aria-expanded="${dropOpen}" ${onNotices?'disabled':''}>${I('bell')}<span class="badge">3</span></button>
+     ${dropOpen&&!onNotices?`<div class="drop" role="region" aria-label="Latest notices"><div class="dh"><strong>Notifications</strong><span class="pill">3 new</span></div>
+       ${NOTICES.slice(0,3).map(n=>`<a class="item" href="#notices"><div class="meta ${n.imp?'imp':''}">${n.date} · ${n.tag}</div><div class="title">${n.title}</div></a>`).join('')}
+       <a class="all" href="#notices">See all notices ${I('chev')}</a></div>`:''}
+   </div>
+   <div class="lang" role="group" aria-label="Language">${['සිංහල','தமிழ்','English'].map(l=>`<button aria-pressed="${l===lang}" data-lang="${l}">${l}</button>`).join('')}</div>
+   <a class="signin" href="${S.signedTin?'#account':'#signin'}">${I('user')}${S.signedTin?'My account':'Sign in'}</a>`;
+  document.getElementById('nav').innerHTML=NAV.map(([t,r,ic])=>`<li><a href="#${r}" ${SECTION[route]===t?'aria-current="page"':''}>${ic?I(ic):''}${t}</a></li>`).join('');
+  const b=document.getElementById('bell');
+  b.onclick=e=>{e.stopPropagation();dropOpen=!dropOpen;renderHeader();};
+  document.querySelectorAll('.drop a').forEach(a=>a.addEventListener('click',()=>{dropOpen=false;}));
+  document.querySelectorAll('.lang button').forEach(x=>x.onclick=()=>{});
+}
+document.addEventListener('click',e=>{if(dropOpen&&!e.target.closest('.bellwrap')){dropOpen=false;renderHeader();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dropOpen){dropOpen=false;renderHeader();document.getElementById('bell').focus();}});
+
+document.getElementById('ftr').innerHTML=`
+ <div class="wrap main">
+  <div><h2>Find us</h2><img src="assets/ird_map.png" alt="Map of the IRD head office in Colombo 2">
+   <div class="row" style="margin-top:12px">${I('pin')}<span class="tint">Inland Revenue Department<br>Sir Chittampalam A. Gardiner Mawatha,<br>Colombo 02</span></div>
+   <div class="tint" style="font-size:11px">Map data © OpenStreetMap contributors</div></div>
+  <div><h2>Contact us</h2>
+   <div class="row">${I('phone')}<div><strong>Call centre 1944</strong><div class="tint">Mon to Fri 9.00 am to 7.00 pm<br>Sat 9.00 am to 1.00 pm</div></div></div>
+   <div class="row">${I('user')}<div><strong>Taxpayer Services Unit</strong><div class="tint">Mon to Fri 8.30 am to 4.00 pm</div></div></div>
+   <div class="row">${I('mail')}<div><strong>Email</strong><div class="tint">Change your details: ci@ird.gov.lk<br>Registration and PIN by post: pr@ird.gov.lk</div></div></div></div>
+  <div><h2>TIN services</h2><ul><li><a href="#intro">Register for a TIN</a></li><li><a href="#find">Find my TIN</a></li><li><a href="#status">Check application status</a></li><li><a href="#pin">Get a PIN</a></li><li><a href="#signin">Sign in</a></li></ul></div>
+  <div><h2>Quick links</h2><ul><li><a href="#services">All services</a></li><li><a href="#notices">Notices</a></li><li><a href="#contact">Contact</a></li><li><a href="#info">Information</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+ </div>
+`;
+
+function toast(m){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200);}
+
+/* ---------------- helpers ---------------- */
+const crumbs=(...c)=>`<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${c.map((x,i)=>Array.isArray(x)?`${I('chev')}<a href="#${x[1]}">${x[0]}</a>`:`${I('chev')}<span aria-current="page">${x}</span>`).join('')}</nav>`;
+const backBtn=()=>`<button type="button" class="btn secondary" onclick="history.back()">${I('back')}Back</button>`;
+function field(id,label,{hint='',type='text',value='',opt=false,auto='',inputmode=''}={}){
+  return `<div class="field" id="f-${id}"><label for="${id}">${label}${opt?', optional':''}</label>${hint?`<span class="hint" id="${id}-h">${hint}</span>`:''}
+  <input type="${type}" id="${id}" name="${id}" value="${esc(value)}" ${auto?`autocomplete="${auto}"`:''} ${inputmode?`inputmode="${inputmode}"`:''} aria-describedby="${hint?id+'-h ':''}${id}-m">
+  <span class="msg" id="${id}-m">${I('error')}<span></span></span></div>`;
+}
+function select(id,label,options,value,{hint=''}={}){
+  return `<div class="field" id="f-${id}"><label for="${id}">${label}</label>${hint?`<span class="hint">${hint}</span>`:''}
+  <select id="${id}" aria-describedby="${id}-m"><option value="">Choose</option>${options.map(o=>`<option ${o===value?'selected':''}>${o}</option>`).join('')}</select>
+  <span class="msg" id="${id}-m">${I('error')}<span></span></span></div>`;
+}
+function radios(id,label,options,value,{hint=''}={}){
+  return `<fieldset class="field" id="f-${id}" style="border:0;padding:0;margin:0 0 20px"><legend class="lbl" style="font-weight:600;padding:0">${label}</legend>${hint?`<span class="hint">${hint}</span>`:''}
+  <div class="choices">${options.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<label class="chip"><input type="radio" name="${id}" value="${v}" ${v===value?'checked':''}>${t}</label>`}).join('')}</div>
+  <span class="msg" id="${id}-m">${I('error')}<span></span></span></fieldset>`;
+}
+const val=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
+const radioVal=n=>{const el=document.querySelector(`input[name="${n}"]:checked`);return el?el.value:''};
+function showErrors(errs){
+  document.querySelectorAll('.field.err').forEach(f=>f.classList.remove('err'));
+  const box=document.getElementById('errbox');
+  if(!errs.length){if(box)box.innerHTML='';return true;}
+  errs.forEach(([id,msg])=>{const f=document.getElementById('f-'+id);if(f){f.classList.add('err');f.querySelector('.msg span').textContent=msg;}});
+  if(box){box.innerHTML=`<div class="errsum" role="alert" tabindex="-1" id="errsum"><h2>${I('error')}There is a problem</h2><ul>${errs.map(([id,msg])=>`<li><a href="#" data-focus="${id}">${msg}</a></li>`).join('')}</ul></div>`;
+    box.querySelectorAll('a[data-focus]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.focus)||document.querySelector(`[name="${a.dataset.focus}"]`);if(t)t.focus();});
+    document.getElementById('errsum').focus();}
+  return false;
+}
+const nicOk=v=>/^(\d{12}|\d{9}[VvXx])$/.test(v);
+const mobOk=v=>/^07\d{8}$/.test(v.replace(/\s/g,''));
+const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function dobOk(v){const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);if(!m)return false;const d=new Date(+m[3],+m[2]-1,+m[1]);return d.getDate()==+m[1]&&d.getMonth()==+m[2]-1&&+m[3]>1900&&d<new Date();}
+const fmtTin=t=>t.replace(/^(\d{3})(\d{3})(\d{3})$/,'$1 $2 $3');
+const maskMob=m=>m.replace(/^(\d{3})\d{3}(\d{4})$/,'$1 XXX $2');
+const progress=n=>{const names=['Personal information','Address and contact','Registration details','Supporting documents','Review'];
+  return `<div class="progress"><div class="lbl">Step ${n} of 5: ${names[n-1]}</div><ol class="steps">${names.map((x,i)=>`<li class="${i+1<n?'done':i+1===n?'cur':''}">${x}</li>`).join('')}</ol></div>`;};
+const regCrumbs=last=>crumbs(['TIN services','tin'],['Register for a TIN','intro'],...(last==='Registration type'?['Registration type']:[['Registration type','type'],last]));
+function nextStep(r){location.hash='#'+(returnToReview?'review':r);}
+
+/* ---------------- pages ---------------- */
+const pages={};
+pages.home=()=>`
+ <section class="hero" style="margin:-28px 0 0"><div class="wrap"><h1>How can we help?</h1>
+  <div class="search" role="search"><label for="q" class="sr">Search IRD services</label>${I('search')}<input id="q" placeholder="Search IRD services" autocomplete="off"><div id="qres"></div></div></div></section>
+ <div class="wrap">
+  <h2>Popular</h2>
+  <div class="grid g4">${[['Register for a TIN','intro','personadd'],['Find my TIN','find','badge'],['Check application status','status','pending'],['Get a PIN','pin','key']].map(([t,r,ic])=>`<a class="tile" href="#${r}"><span class="ic">${I(ic)}</span><strong>${t}</strong></a>`).join('')}</div>
+  <div class="secthead"><h2>Services</h2><a class="link" href="#services">All services ${I('chev')}</a></div>
+  <div class="grid g4">${GROUPS.slice(0,8).map(([t,c,ic],i)=>{const label=i===6?'Appeals':t;return i===0?`<a class="cat" href="#tin" style="background:var(--cat-${c});"><span class="ic" style="color:var(--cat-${c}-on)">${I(ic)}</span>${label}</a>`:`<a class="cat" href="#services" style="background:var(--cat-${c});"><span class="ic" style="color:var(--cat-${c}-on)">${I(ic)}</span>${label}</a>`}).join('')}</div>
+  <div class="grid g2" style="margin-top:8px;gap:32px">
+   <div><h2>Latest news</h2><div class="news">${[['29 Nov','Furnishing Returns of Income, Y/A 2025/2026'],['20 Nov','Filing of Return of Income, Y/A 2025/2026'],['16 Nov','SSCL payments for October 2026']].map(([d,t],i)=>i<2?`<a href="#notices"><span class="d">${d}</span><span>${t}</span></a>`:`<div><span class="d">${d}</span><span>${t}</span></div>`).join('')}</div></div>
+   <div><h2>Need help?</h2><div class="grid" style="gap:12px">${[['Contact us','Call 1944','contact','phone'],['FAQ','Common questions','faq','help'],['Sign in','TIN and PIN','signin','user']].map(([t,s,r,ic])=>`<a class="help" href="#${r}"><span class="ic">${I(ic)}</span><span><strong>${t}</strong><br><span class="muted small">${s}</span></span></a>`).join('')}</div></div>
+  </div>
+ </div>`;
+pages.home.after=()=>{
+  const q=document.getElementById('q'),res=document.getElementById('qres');
+  const all=GROUPS.flatMap(([g,,,items])=>items.map(it=>Array.isArray(it)?{t:it[0],r:it[1],g}:{t:it,g}));
+  q.oninput=()=>{const s=q.value.trim().toLowerCase();if(s.length<2){res.innerHTML='';return;}
+    const m=all.filter(x=>x.t.toLowerCase().includes(s)||x.g.toLowerCase().includes(s)).slice(0,8);
+    res.innerHTML=`<div class="results" role="listbox">${m.length?m.map(x=>x.r?`<a href="#${x.r}"><span>${x.t}</span><span class="tag">${x.g}</span></a>`:`<div class="off"><span>${x.t}</span><span class="tag">Not in this prototype</span></div>`).join(''):`<div class="off">No match. Try TIN, PIN or status.</div>`}</div>`;};
+};
+
+pages.services=()=>`<div class="wrap">${crumbs('All services')}<h1>All services</h1>
+ <div class="grid g2" style="gap:20px">${GROUPS.map(([t,c,ic,items])=>`<section class="svc" style="background:var(--cat-${c})"><h3><span class="ic" style="color:var(--cat-${c}-on)">${I(ic)}</span>${t}</h3><ul>${items.map(it=>Array.isArray(it)?`<li><a href="#${it[1]}">${it[0]}${I('chev')}</a></li>`:`<li><span class="off">${it}</span></li>`).join('')}</ul></section>`).join('')}</div></div>`;
+
+pages.tin=()=>`<div class="wrap">${crumbs('TIN services')}<h1>TIN services</h1><p class="lead">Get a TIN, find it, check an application or get a PIN.</p>
+ <div class="grid g4">${[['Register for a TIN','intro','personadd'],['Find my TIN','find','badge'],['Check application status','status','pending'],['Get a PIN','pin','key']].map(([t,r,ic])=>`<a class="tile" href="#${r}"><span class="ic">${I(ic)}</span><strong>${t}</strong></a>`).join('')}</div>
+ <h2>Which one do I need?</h2>
+ <div class="card" style="padding:8px 24px">${[['Never registered','Register for a TIN','intro'],['My employer or bank may have registered me','Find my TIN','find'],['I applied and want news','Check application status','status'],['I have a TIN, need e-Services','Get a PIN','pin']].map(([a,b,r])=>`<div class="rowkv" style="grid-template-columns:1fr auto;align-items:center"><span>${a}</span><a class="link" href="#${r}">${b} ${I('arrow')}</a></div>`).join('')}</div>
+ <h2>More TIN services</h2>
+ <div class="grid g3">${[['Verify a TIN certificate','Verify Authenticity of Certificate'],['Register for a tax type','How to Register for a Tax Type'],['Change your taxpayer details','Change Taxpayer Profile Information'],['Change tax type details','Change Tax Type Detail Information'],['Authorise staff or a tax agent','Authorisation of Staff/Tax Agent'],['Register as a tax agent','How to register as a tax agent']].map(([a,b])=>`<div class="card" style="padding:16px 20px"><strong>${a}</strong><div class="muted small">${b}</div><div class="small muted" style="margin-top:6px">Not in this prototype</div></div>`).join('')}</div></div>`;
+
+pages.intro=()=>`<div class="wrap">${crumbs(['TIN services','tin'],'Register for a TIN')}
+ <div class="twocol"><div>
+  <h1>Register for a TIN</h1><p class="lead">A TIN is the number the IRD uses to identify you as a taxpayer.</p>
+  <div class="grid g2">
+   <div class="note" style="background:var(--cat-tin)">${I('user')}<div><strong>Who must register</strong><div class="small muted">Everyone aged 18 or over. IRD notice, December 2023.</div></div></div>
+   <div class="note" style="background:var(--cat-tin)">${I('badge')}<div><strong>Who can register online</strong><div class="small muted">Individuals, companies and other organisations.</div></div></div></div>
+  <h2>Have these ready</h2>
+  <div class="checkgrid">${[['Your NIC number','Old or new NIC'],['Mobile number and email','Your certificate and PIN come by email'],['PDF of both sides of your NIC','Or a valid passport for foreign nationals'],['Proof of address, only if it differs from your NIC','Utility bill, bank statement or pass book, or Grama Niladhari certificate']].map(([a,b])=>`<div class="checkitem">${I('checkc')}<div><strong>${a}</strong><div class="small muted">${b}</div></div></div>`).join('')}</div>
+  <h2>5 steps</h2>
+  <div class="stepchips">${['Personal','Address and contact','Registration details','Documents','Review'].map((s,i)=>`<span><i>${i+1}</i>${s}</span>`).join('')}</div>
+ </div>
+ <aside class="card panel"><h2 style="margin-top:0">Ready to start?</h2><p class="muted">Register online in 5 steps.</p>
+  <a class="btn primary" style="width:100%" href="#type">Start registration ${I('arrow')}</a>
+  <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+  <strong>Need help?</strong>
+  <a class="hl" href="#contact">${I('phone')}Contact</a><a class="hl" href="#info">${I('info')}Information</a><a class="hl" href="#faq">${I('help')}FAQ</a>
+  <strong style="display:block;margin-top:14px">Already registered?</strong><a class="hl" href="#find">${I('badge')}Find my TIN</a></aside></div></div>`;
+
+const TYPES=[['For a person',[['INDIVIDUAL LOCAL','For a Sri Lankan person registering for themselves. Most people choose this.'],['INDIVIDUAL FOREIGNER','For a person who is not a Sri Lankan citizen.']]],['For a business or organisation',[['REGISTERED COMPANY','For a company registered in Sri Lanka.'],['PARTNERSHIP','For a business owned by two or more partners.']]]];
+pages.type=()=>{if(S.type&&S.type!=='INDIVIDUAL LOCAL'){S.type='';save();}return `<div class="wrap narrow">${regCrumbs('Registration type')}<h1>Choose your registration type</h1><p class="lead">Choose who the TIN is for.</p>
+ ${TYPES.map(([g,ts])=>`<h2>${g}</h2><div class="grid">${ts.map(([t,d])=>`<label class="opt"><input type="radio" name="rtype" value="${t}" ${S.type===t?'checked':''}><span><strong>${t}</strong><span class="muted small">${d}</span></span></label>`).join('')}</div>`).join('')}
+ <details style="margin-top:16px"><summary class="link">Other official types</summary><p class="small muted">NON-RESIDENT DIGITAL SERVICE PROVIDERS, FOREIGN COMPANY, ASSOCIATIONS & CLUBS, BRANCH, CHARITY, CO-OP, EMBASSIES / HIGH COMMISSIONS, GOVERNMENT INSTITUTIONS, JOINT VENTURE, NGO, OTHERS, PROJECTS, PROVIDENT FUND, SEMI GOVERNMENT INSTITUTIONS, TRUST. These are not part of this prototype.</p></details>
+ <div class="note info" style="margin-top:16px">${I('info')}<div><strong>Not sure which type applies to you?</strong><div class="small">Most Sri Lankans choose INDIVIDUAL LOCAL. Still unsure? Call 1944. <a href="#faq">Read the FAQ</a></div></div></div>
+ <div id="typehint" style="margin-top:20px" aria-live="polite">${typeMsg(S.type)}</div>
+ <div class="btnrow split">${backBtn()}<button class="btn primary" id="go" ${S.type==='INDIVIDUAL LOCAL'?'':'disabled'}>Continue ${I('arrow')}</button></div></div>`;};
+function typeMsg(t){
+  if(!t)return '<p class="small muted" style="margin:0">Choose a registration type to continue.</p>';
+  return '';
+}
+pages.type.after=()=>{
+  document.querySelectorAll('input[name=rtype]').forEach(r=>{if(r.value!=='INDIVIDUAL LOCAL'){r.addEventListener('click',e=>e.preventDefault());r.closest('.opt').style.cursor='default';}});
+  document.querySelectorAll('input[name=rtype]').forEach(r=>r.onchange=()=>{
+    S.type=r.value;save();
+    document.getElementById('go').disabled=S.type!=='INDIVIDUAL LOCAL';document.getElementById('typehint').innerHTML=typeMsg(S.type);});
+  document.getElementById('go').onclick=()=>{if(S.type==='INDIVIDUAL LOCAL')nextStep('step1');};
+};
+
+pages.step1=()=>`<div class="wrap narrow">${regCrumbs('Personal information')}${progress(1)}<h1>Personal information</h1><p class="muted">All fields are required unless they say optional.</p><div id="errbox"></div>
+ <form id="frm" novalidate>
+ ${field('nic','NIC number',{hint:'12 digits, or 9 digits followed by V',value:S.nic,inputmode:'numeric'})}
+ ${field('name','Full name as on your NIC',{value:S.name,auto:'name'})}
+ ${field('initials','Name with initials',{hint:'For example A B C Perera',value:S.initials})}
+ ${field('dob','Date of birth',{hint:'DD/MM/YYYY. We check it against your NIC.',value:S.dob})}
+ ${radios('gender','Gender',['Female','Male'],S.gender)}
+ ${radios('letters','Preferred language for letters',['Sinhala','Tamil','English'],S.letters)}
+ ${field('local','Name in Sinhala or Tamil',{hint:'Only if you want letters to show it',value:S.local,opt:true})}
+ <div class="btnrow split">${backBtn()}<button class="btn primary">Continue ${I('arrow')}</button></div></form></div>`;
+pages.step1.after=()=>document.getElementById('frm').onsubmit=e=>{e.preventDefault();
+  const v={nic:val('nic'),name:val('name'),initials:val('initials'),dob:val('dob'),gender:radioVal('gender'),letters:radioVal('letters'),local:val('local')};
+  const er=[];
+  if(!v.nic)er.push(['nic','NIC number: this field is required']);else if(!nicOk(v.nic))er.push(['nic','NIC number: enter 12 digits, or 9 digits followed by V']);
+  if(!v.name)er.push(['name','Full name: this field is required']);
+  if(!v.initials)er.push(['initials','Name with initials: this field is required']);
+  if(!v.dob)er.push(['dob','Date of birth: this field is required']);else if(!dobOk(v.dob))er.push(['dob','Date of birth: enter it in the format DD/MM/YYYY, for example 26/06/2005']);
+  if(!v.gender)er.push(['gender','Gender: choose one']);
+  if(!v.letters)er.push(['letters','Language for letters: choose one']);
+  Object.assign(S,v);save();if(showErrors(er))nextStep('step2');};
+
+const DISTRICTS={Colombo:['Colombo','Dehiwala','Kotte','Maharagama','Moratuwa'],Gampaha:['Gampaha','Negombo','Kelaniya','Wattala'],Kandy:['Kandy Four Gravets','Gangawata Korale','Harispattuwa'],Galle:['Galle Four Gravets','Hikkaduwa','Baddegama'],Jaffna:['Jaffna','Nallur','Chavakachcheri']};
+pages.step2=()=>`<div class="wrap narrow">${regCrumbs('Address and contact')}${progress(2)}<h1>Address and contact information</h1><p class="muted">Type your address in English only.</p><div id="errbox"></div>
+ <form id="frm" novalidate><h2>Permanent address</h2>
+ ${field('street','House number and street',{value:S.street,auto:'address-line1'})}
+ ${field('area','Area or village',{value:S.area,opt:true})}
+ ${field('town','Town or city',{value:S.town,auto:'address-level2'})}
+ ${field('postal','Postal code',{value:S.postal,inputmode:'numeric',auto:'postal-code'})}
+ ${select('district','District',Object.keys(DISTRICTS),S.district)}
+ <div id="dswrap">${select('ds','Divisional Secretariat',DISTRICTS[S.district]||[],S.ds,{hint:'Shows divisions in your district'})}</div>
+ ${field('gn','Grama Niladhari division',{hint:'Leave blank if you do not know it',value:S.gn,opt:true})}
+ ${radios('livehere','Do you live at this address now?',[['yes','Yes'],['no','No, I live somewhere else']],S.livehere)}
+ <h2>Contact</h2>
+ ${field('mobile','Mobile number',{hint:'10 digits, for example 0771234567',value:S.mobile,type:'tel',auto:'tel'})}
+ ${field('email','Email address',{hint:'The IRD emails your TIN certificate and PIN here',value:S.email,type:'email',auto:'email'})}
+ ${field('phone','Home or office phone',{value:S.phone,type:'tel',opt:true})}
+ <div class="btnrow split">${backBtn()}<button class="btn primary">Continue ${I('arrow')}</button></div></form></div>`;
+pages.step2.after=()=>{
+  document.getElementById('district').onchange=e=>{S.district=e.target.value;S.ds='';document.getElementById('dswrap').innerHTML=select('ds','Divisional Secretariat',DISTRICTS[S.district]||[],'',{hint:'Shows divisions in your district'});};
+  document.getElementById('frm').onsubmit=e=>{e.preventDefault();
+  const v={street:val('street'),area:val('area'),town:val('town'),postal:val('postal'),district:val('district'),ds:val('ds'),gn:val('gn'),livehere:radioVal('livehere')||'yes',mobile:val('mobile'),email:val('email'),phone:val('phone')};
+  const er=[];
+  if(!v.street)er.push(['street','House number and street: this field is required']);
+  if(!v.town)er.push(['town','Town or city: this field is required']);
+  if(!/^\d{5}$/.test(v.postal))er.push(['postal','Postal code: enter 5 digits, for example 10250']);
+  if(!v.district)er.push(['district','District: choose your district']);
+  if(!v.ds)er.push(['ds','Divisional Secretariat: choose your division']);
+  if(!mobOk(v.mobile))er.push(['mobile','Mobile number: enter 10 digits starting with 07, for example 0771234567']);
+  if(!mailOk(v.email))er.push(['email','Email address: enter an email like name@example.com']);
+  Object.assign(S,v);save();if(showErrors(er))nextStep('step3');};};
+
+pages.step3=()=>`<div class="wrap narrow">${regCrumbs('Registration details')}${progress(3)}<h1>Registration details</h1><p class="muted">Questions for ${esc(S.type||'INDIVIDUAL LOCAL')}.</p><div id="errbox"></div>
+ <form id="frm" novalidate>
+ ${select('purpose','Purpose of registration',['TAX PURPOSE','INCOME TAX CLEARANCE','IMPORT AND EXPORT','OPENING A BANK ACCOUNT','OTHER'],S.purpose,{hint:'Choose from the official IRD list, for example TAX PURPOSE or INCOME TAX CLEARANCE'})}
+ ${radios('business','Do you run a business or are you self employed?',[['no','No'],['yes','Yes']],S.business)}
+ <div id="bizbox" ${S.business==='yes'?'':'hidden'}>${field('bizname','Business name',{value:S.bizname})}${field('biznature','Nature of business',{hint:'For example Online retail',value:S.biznature})}</div>
+ <h2>Bank details, optional</h2>
+ ${field('bank','Bank name',{value:S.bank,opt:true})}${field('acct','Account number',{value:S.acct,opt:true,inputmode:'numeric'})}
+ <div class="btnrow split">${backBtn()}<button class="btn primary">Continue ${I('arrow')}</button></div></form></div>`;
+pages.step3.after=()=>{
+  document.querySelectorAll('input[name=business]').forEach(r=>r.onchange=()=>{document.getElementById('bizbox').hidden=r.value!=='yes';});
+  document.getElementById('frm').onsubmit=e=>{e.preventDefault();
+  const v={purpose:val('purpose'),business:radioVal('business')||'no',bizname:val('bizname'),biznature:val('biznature'),bank:val('bank'),acct:val('acct')};
+  const er=[];
+  if(!v.purpose)er.push(['purpose','Purpose of registration: choose one']);
+  if(v.business==='yes'){if(!v.bizname)er.push(['bizname','Business name: this field is required']);if(!v.biznature)er.push(['biznature','Nature of business: this field is required']);}
+  Object.assign(S,v);save();if(showErrors(er))nextStep('step4');};};
+
+function uploadBox(id,title,desc,file,required){
+  return `<div class="field" id="f-${id}"><div class="upload ${file?'ok':''}" id="u-${id}">${I(file?'file':'upload')}<div class="grow"><strong>${title}${required?', required':', optional'}</strong><div class="small muted">${desc}</div>
+   <div class="small" id="${id}-name" style="margin-top:4px;font-weight:600;color:var(--success)">${file?`${I('checkc')} ${esc(file)} uploaded`:''}</div></div>
+   <label class="filebtn">${file?'Change file':'Choose file'}<input type="file" id="${id}" accept="application/pdf,.pdf"></label>${file?`<button type="button" class="link" data-remove="${id}">Remove</button>`:''}</div>
+   <span class="msg" id="${id}-m">${I('error')}<span></span></span></div>`;
+}
+pages.step4=()=>`<div class="wrap narrow">${regCrumbs('Supporting documents')}${progress(4)}<h1>Supporting documents</h1><p class="muted">Upload PDF files. These are the documents the IRD accepts.</p>
+ <div class="grid g2" style="margin:16px 0 24px">
+  <div class="note">${I('badge')}<div><strong>Identity</strong><div class="small muted">Required. One of:</div><div class="small">${I('check')} NIC, both sides, if you are Sri Lankan<br>${I('check')} Valid passport, if you are a foreign national</div></div></div>
+  <div class="note">${I('home')}<div><strong>Proof of address</strong><div class="small muted">Only if your address differs from your NIC. One of:</div><div class="small">${I('check')} Utility bill<br>${I('check')} Bank statement or pass book<br>${I('check')} Grama Niladhari certificate</div></div></div></div>
+ <div id="errbox"></div>
+ ${uploadBox('nicfile','NIC or passport','Upload both sides of your NIC in one PDF.',S.nicfile,true)}
+ ${uploadBox('prooffile','Proof of address','Utility bill, bank statement or pass book, or Grama Niladhari certificate.',S.prooffile,false)}
+ <div class="btnrow split">${backBtn()}<button class="btn primary" id="go">Continue ${I('arrow')}</button></div></div>`;
+pages.step4.after=()=>{
+  const bad={};
+  ['nicfile','prooffile'].forEach(id=>{const inp=document.getElementById(id);inp.onchange=()=>{const f=inp.files[0];if(!f)return;
+    if(!/\.pdf$/i.test(f.name)){bad[id]=f.name;const box=document.getElementById('u-'+id);box.classList.remove('ok');box.classList.add('bad');document.getElementById(id+'-name').innerHTML=`<span style="color:var(--error)">${esc(f.name)} is not supported. Upload a PDF.</span>`;return;}
+    delete bad[id];S[id]=f.name;save();render();};});
+  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{S[b.dataset.remove]='';save();render();});
+  document.getElementById('go').onclick=()=>{const er=[];
+    if(bad.nicfile)er.push(['nicfile','NIC: the selected file format is not supported']);else if(!S.nicfile)er.push(['nicfile','NIC: please upload the required supporting document']);
+    if(bad.prooffile)er.push(['prooffile','Proof of address: the selected file format is not supported']);
+    if(showErrors(er))nextStep('review');};
+};
+
+const kv=(k,v)=>`<div class="rowkv"><dt>${k}</dt><dd>${esc(v)||'<span class="muted">Not given</span>'}</dd></div>`;
+const revsec=(title,step,rows)=>`<section class="revsec"><div class="h"><h2 style="margin:0;font-size:20px">${title}</h2><a class="link" href="#${step}" data-edit>${I('edit')}Edit<span class="sr"> ${title}</span></a></div><dl style="margin:0">${rows}</dl></section>`;
+pages.review=()=>{returnToReview=false;return `<div class="wrap narrow">${regCrumbs('Review')}${progress(5)}<h1>Review your application</h1><p class="muted">Check your answers. Use Edit to change a section.</p><div id="errbox"></div>
+ ${revsec('Personal information','step1',kv('NIC number',S.nic)+kv('Full name',S.name)+kv('Name with initials',S.initials)+kv('Date of birth',S.dob)+kv('Gender',S.gender)+kv('Language for letters',S.letters))}
+ ${revsec('Address and contact information','step2',kv('Permanent address',[S.street,S.area,S.town].filter(Boolean).join(', ')+(S.postal?' '+S.postal:''))+kv('District and division',[S.district,S.ds].filter(Boolean).join(', '))+kv('Lives at this address',S.livehere==='no'?'No':'Yes')+kv('Mobile',S.mobile)+kv('Email',S.email))}
+ ${revsec('Registration details','step3',kv('Registration type',S.type)+kv('Purpose',S.purpose)+kv('Business',S.business==='yes'?`Yes, ${S.bizname}, ${S.biznature}`:'No')+kv('Bank details',S.bank?`${S.bank} ${S.acct}`:''))}
+ ${revsec('Supporting documents','step4',kv('NIC, both sides',S.nicfile?S.nicfile+', uploaded':'')+kv('Proof of address',S.prooffile||'Not needed'))}
+ <div class="field" id="f-decl"><h2>Declaration</h2><label class="chip" style="display:inline-flex"><input type="checkbox" id="decl"> I declare that the information I have given is true and correct.</label><span class="msg" id="decl-m">${I('error')}<span></span></span></div>
+ <div class="btnrow split">${backBtn()}<button class="btn primary" id="go">Submit application ${I('arrow')}</button></div></div>`;};
+pages.review.after=()=>{
+  document.querySelectorAll('[data-edit]').forEach(a=>a.addEventListener('click',()=>{returnToReview=true;}));
+  document.getElementById('go').onclick=()=>{const er=[];
+    const need=[['nic','Personal information is not complete','step1'],['street','Address and contact information is not complete','step2'],['purpose','Registration details are not complete','step3'],['nicfile','Supporting documents are not complete','step4']];
+    need.forEach(([k,m,st])=>{if(!S[k])er.push([st,m]);});
+    if(S.type!=='INDIVIDUAL LOCAL')er.push(['type','Registration type: choose INDIVIDUAL LOCAL']);
+    if(!document.getElementById('decl').checked)er.push(['decl','Declaration: tick the box to confirm your details are true']);
+    if(er.length){showErrors(er.filter(x=>x[0]==='decl'));const extra=er.filter(x=>x[0]!=='decl');if(extra.length){const box=document.getElementById('errbox');box.innerHTML=`<div class="errsum" role="alert" tabindex="-1" id="errsum"><h2>${I('error')}There is a problem</h2><ul>${er.map(([id,m])=>id==='decl'?`<li><a href="#" onclick="document.getElementById('decl').focus();return false">${m}</a></li>`:`<li><a href="#${id}">${m}</a></li>`).join('')}</ul></div>`;document.getElementById('errsum').focus();}return;}
+    S.ack='2611'+String(Math.floor(1000000+Math.random()*8999999));save();location.hash='#submitted';};
+};
+pages.submitted=()=>`<div class="wrap narrow">${crumbs(['TIN services','tin'],'Application submitted')}
+ <div class="card" style="text-align:center"><div class="ok-ic" style="margin:0 auto 12px">${I('check')}</div><h1>Application submitted</h1>
+  <p class="muted" style="margin:0">Your acknowledgement number</p><div class="ack">${esc(S.ack||TEST.ack)}</div><p class="small muted">Keep this number for any questions.</p></div>
+ <div class="note warn" style="margin-top:16px">${I('info')}<div>Submitted does not mean approved. The IRD reviews your application first.</div></div>
+ <h2>What happens next</h2><ol class="nums"><li>The IRD reviews your application.</li><li>After approval, your TIN certificate and a one time PIN are emailed to you.</li><li><span>Already registered before? Use <a href="#find">Find my TIN</a>.</span></li></ol>
+ <div class="btnrow"><a class="btn primary" href="#status">Check application status</a><a class="btn secondary" href="#home">Return to homepage</a></div></div>`;
+
+pages.find=()=>`<div class="wrap narrow">${crumbs(['TIN services','tin'],'Find my TIN')}<h1>Find my TIN</h1><p class="lead">Registered by an employer or bank? See your TIN here.</p><div id="errbox"></div>
+ <form id="frm" novalidate>${field('fnic','NIC number',{hint:'12 digits, or 9 digits followed by V',inputmode:'numeric',value:TEST.nicOld})}${field('fmob','Mobile number',{hint:'We send a 6 digit code to this number',type:'tel',value:TEST.mobile})}
+ <div class="btnrow split">${backBtn()}<button class="btn primary">Send code ${I('arrow')}</button></div></form></div>`;
+pages.find.after=()=>document.getElementById('frm').onsubmit=e=>{e.preventDefault();const n=val('fnic'),m=val('fmob');const er=[];
+  if(!nicOk(n))er.push(['fnic','NIC number: enter 12 digits, or 9 digits followed by V']);
+  if(!mobOk(m))er.push(['fmob','Mobile number: enter 10 digits starting with 07']);
+  if(!er.length&&n!==TEST.nicOld)er.push(['fnic','We could not find a TIN for this NIC. If you have never registered, Register for a TIN.']);
+  if(showErrors(er)){S.fmob=m.replace(/\s/g,'');save();location.hash='#code';}};
+pages.code=()=>`<div class="wrap narrow">${crumbs(['TIN services','tin'],['Find my TIN','find'],'SMS code')}<h1>Enter the code we sent</h1><p class="lead">We sent a 6 digit code to ${esc(maskMob(S.fmob||TEST.mobile))}.</p><div id="errbox"></div>
+ <form id="frm" novalidate>${field('sms','SMS code',{hint:'6 digits',inputmode:'numeric',auto:'one-time-code',value:TEST.code})}<p><a class="link" href="#nocode">I did not get a code</a></p>
+ <div class="btnrow split">${backBtn()}<button class="btn primary">Continue ${I('arrow')}</button></div></form></div>`;
+pages.code.after=()=>document.getElementById('frm').onsubmit=e=>{e.preventDefault();const c=val('sms').replace(/\s/g,'');
+  if(showErrors(/^\d{6}$/.test(c)?(c===TEST.code?[]:[['sms','This code is not correct. Check the SMS and try again.']]):[['sms','SMS code: enter the 6 digits']]))location.hash='#yourtin';};
+pages.nocode=()=>`<div class="wrap narrow">${crumbs(['TIN services','tin'],['Find my TIN','find'],'Code not received')}<h1>Did not get the code?</h1>
+ <ul><li>Wait 1 minute. Busy networks can be slow.</li><li>Check your phone has signal.</li><li>Check the number: ${esc(maskMob(S.fmob||TEST.mobile))}.</li></ul>
+ <div class="note">${I('phone')}<div>Still no code? Call 1944. Never share your code.</div></div>
+ <div class="btnrow split">${backBtn()}<button class="btn primary" id="go">Send a new code</button></div></div>`;
+pages.nocode.after=()=>document.getElementById('go').onclick=()=>{toast('A new code was sent. In this demo the code is 123456.');location.hash='#code';};
+pages.yourtin=()=>`<div class="wrap narrow">${crumbs(['TIN services','tin'],'Your TIN')}<div class="note ok" style="margin-bottom:16px">${I('checkc')}<div>We found your TIN.</div></div>
+ <div class="card" style="text-align:center"><p class="muted" style="margin:0">Your TIN<br><span class="small">Taxpayer Identification Number</span></p><div class="ack">123 456 789</div><p>Name: Kasun Fernando</p></div>
+ <h2>Not registered by you?</h2><p>Your employer or bank may have registered you. Contact the IRD if this looks wrong.</p>
+ <h2>Need your TIN certificate?</h2><p><a href="#pin">Get a PIN</a>, then <a href="#signin">sign in to download it</a>.</p>
+ <div class="btnrow"><a class="btn primary" href="#home">Return to homepage</a><a class="btn secondary" href="#contact">Contact the IRD</a></div></div>`;
+
+pages.status=()=>`<div class="wrap narrow">${crumbs(['TIN services','tin'],'Check application status')}<h1>Check your application status</h1><p class="lead">Enter your acknowledgement number and NIC.</p><div id="errbox"></div>
+ <form id="frm" novalidate>${field('sack','Acknowledgement number',{hint:'The number on the Application submitted page',inputmode:'numeric',value:S.ack||TEST.ack})}${field('snic','NIC number',{hint:'12 digits, or 9 digits followed by V',value:S.ack?S.nic:TEST.nicNew})}
+ <div class="btnrow split">${backBtn()}<button class="btn primary">Check status ${I('arrow')}</button></div></form>
+ <div class="note" style="margin-top:28px">${I('user')}<div><strong>Have a TIN and PIN?</strong><div class="small"><a href="#signin">Sign in to see all your applications</a></div></div></div></div>`;
+pages.status.after=()=>document.getElementById('frm').onsubmit=e=>{e.preventDefault();const a=val('sack'),n=val('snic');const er=[];
+  if(!/^\d{11}$/.test(a))er.push(['sack','Acknowledgement number: enter the 11 digits from the submitted page']);
+  if(!nicOk(n))er.push(['snic','NIC number: enter 12 digits, or 9 digits followed by V']);
+  const match=(a===TEST.ack&&n===TEST.nicNew)||(S.ack&&a===S.ack&&n===S.nic);
+  if(!er.length&&!match)er.push(['sack','We could not find an application with this number and NIC. Check both and try again.']);
+  if(showErrors(er)){S.statusAck=a;S.statusFresh=(S.ack&&a===S.ack);save();location.hash='#statusresult';}};
+pages.statusresult=()=>{const fresh=S.statusFresh;return `<div class="wrap narrow">${crumbs(['TIN services','tin'],['Check application status','status'],'Application status')}<h1>Application status</h1>
+ <div class="recordcard"><dl style="margin:0">${kv('Acknowledgement number',S.statusAck||TEST.ack)}${kv('Application','Taxpayer Registration, '+(fresh?S.type:'INDIVIDUAL LOCAL'))}${kv('Applicant',fresh?S.name:'Nimali Perera')}</dl></div>
+ <div class="card" style="padding:8px 24px">
+  <div class="stage done"><span class="dot">${I('check')}</span><div><strong>Submitted</strong><div class="small muted">We received your application.</div></div></div>
+  <div class="stage cur"><span class="dot">2</span><div><strong>Under review by the IRD</strong> <span class="pill">Current stage</span><div class="small muted">The IRD is checking your details and documents.</div></div></div>
+  <div class="stage" style="border:0"><span class="dot">3</span><div><strong>Approved</strong><div class="small muted">Your TIN certificate and a one time PIN are emailed to you.</div></div></div></div>
+ <p class="small muted" style="margin-top:12px">No processing time is published. Questions? Call 1944.</p>
+ <div class="btnrow"><a class="btn primary" href="#tin">Return to TIN services</a><a class="btn secondary" href="#contact">Contact the IRD</a></div></div>`;};
+
+pages.signin=()=>`<div class="wrap narrow">${crumbs('Sign in')}<h1>Sign in to e-Services</h1><p class="lead">You need a TIN and a PIN.</p><div id="errbox"></div>
+ <form id="frm" novalidate>${radios('profile','Select your tax profile',['Individual Taxpayer','Corporate/Partnership Taxpayer','Tax agent'],'Individual Taxpayer')}
+ ${field('itin','TIN',{hint:'9 digits',inputmode:'numeric',value:TEST.tin})}${field('ipin','PIN',{hint:'The PIN is emailed with your TIN certificate after approval',type:'password',auto:'current-password',value:'12345678'})}
+ <div class="btnrow split">${backBtn()}<button class="btn primary">Sign in ${I('arrow')}</button></div></form>
+ <div class="grid g3" style="margin-top:28px">${[['No PIN yet?','Get a PIN','pin'],['Forgot your PIN or password?','Call 1944','contact'],['Not registered yet?','Register for a TIN','intro']].map(([a,b,r])=>`<div class="note"><div><strong>${a}</strong><div class="small"><a href="#${r}">${b}</a></div></div></div>`).join('')}</div></div>`;
+pages.signin.after=()=>{document.querySelectorAll('input[name=profile]').forEach(r=>{if(r.value!=='Individual Taxpayer'){r.addEventListener('click',e=>e.preventDefault());r.closest('.chip').style.cursor='default';}});
+ document.getElementById('frm').onsubmit=e=>{e.preventDefault();const t=val('itin').replace(/\s/g,''),p=val('ipin');const er=[];
+  if(radioVal('profile')!=='Individual Taxpayer')er.push(['profile','Only the Individual Taxpayer sign in is part of this demo. Choose Individual Taxpayer to continue.']);
+  if(!/^\d{9}$/.test(t))er.push(['itin','TIN: enter the 9 digits of your TIN']);
+  if(!p)er.push(['ipin','PIN: enter your PIN']);
+  if(showErrors(er)){S.signedTin=t;save();location.hash='#account';}};};
+pages.account=()=>{if(!S.signedTin){location.hash='#signin';return '';}return `<div class="wrap">${crumbs('My IRD account')}
+ <div class="secthead"><h1>Welcome, Nimali Perera</h1><button class="link" id="out">Sign out</button></div>
+ <div class="grid g3" style="margin-top:12px">
+  <div class="card"><p class="muted" style="margin:0">Your TIN</p><div class="ack" style="font-size:30px">${fmtTin(S.signedTin)}</div><p class="small muted">Registered as INDIVIDUAL LOCAL</p><button class="btn primary" id="cert">${I('file')}Download TIN certificate</button></div>
+  <div class="card"><h3>Your PIN</h3><p class="small muted">Your PIN lets you sign in to e-Services. Never share it.</p></div>
+  <div class="card"><h3>Your details</h3><p class="small">24 Temple Road, Nugegoda 10250<br>nimali.test@example.com, 077 XXX 4567</p></div></div>
+ <h2>Your applications</h2><div class="card" style="padding:8px 24px">
+  <div class="rowkv" style="grid-template-columns:1.4fr 1fr 1fr 1.6fr;font-weight:600;color:var(--text-2)"><span>Application</span><span>Acknowledgement number</span><span>Submitted</span><span>Status</span></div>
+  <div class="rowkv" style="grid-template-columns:1.4fr 1fr 1fr 1.6fr"><span>Taxpayer Registration</span><span>26112900123</span><span>Sample date</span><span>Approved, certificate and PIN emailed</span></div></div>
+ <h2>Other e-Services</h2><div class="grid g3">${['File your returns','Check your tax balance and transaction history','Pay taxes','Request a refund','Lodge an appeal or an objection','Request a clearance certificate'].map(t=>`<div class="card" style="padding:16px 20px"><strong>${t}</strong><div class="small muted">Not in this prototype</div></div>`).join('')}</div>
+ <dialog id="dlg" aria-labelledby="dlgt"><h2 id="dlgt" style="margin-top:0">Your TIN certificate</h2><div class="upload ok">${I('file')}<div class="grow"><strong>TIN_certificate_${S.signedTin}.pdf</strong><div class="small muted">Your certificate is ready to save or print.</div></div></div>
+  <p class="small muted">Banks can check it with Verify Authenticity of Certificate.</p><div class="btnrow" style="justify-content:flex-end"><button class="btn secondary" id="dclose">Close</button><button class="btn primary" id="dsave">Save PDF</button></div></dialog></div>`;};
+pages.account.after=()=>{if(!S.signedTin)return;const d=document.getElementById('dlg');
+  document.getElementById('cert').onclick=()=>d.showModal();document.getElementById('dclose').onclick=()=>d.close();
+  document.getElementById('dsave').onclick=()=>{d.close();toast('In the real service the certificate PDF would download here.');};
+  document.getElementById('out').onclick=()=>{S.signedTin='';save();location.hash='#home';};};
+
+/* ---- Get a PIN ---- */
+pages.pin=()=>`<div class="wrap narrow">${crumbs(['TIN services','tin'],'Get a PIN')}<h1>Get a PIN</h1><p class="lead">You need a PIN to sign in to e-Services. First, check your TIN.</p><div id="errbox"></div>
+ <form id="frm" novalidate>${field('ptin','TIN',{hint:'9 digits',inputmode:'numeric',value:TEST.tin})}<p class="small" style="margin-top:-12px">Do not know your TIN? <a href="#find">Find my TIN</a></p>
+ ${field('pnic','NIC number',{hint:'To protect your details',value:TEST.nicNew})}
+ <div class="btnrow split">${backBtn()}<button class="btn primary">Check TIN ${I('arrow')}</button></div></form>
+ <p class="small muted" style="margin-top:16px">You can make one online request every 7 working days.</p>
+ <div class="note" style="margin-top:16px">${I('user')}<div><strong>Prefer to visit?</strong><div class="small">Taxpayer Services Unit, IRD head office. Monday to Friday, 8.30 am to 4.00 pm. Bring your NIC or passport.</div></div></div></div>`;
+pages.pin.after=()=>document.getElementById('frm').onsubmit=e=>{e.preventDefault();const t=val('ptin').replace(/\s/g,''),n=val('pnic');const er=[];
+  if(!/^\d{9}$/.test(t))er.push(['ptin','TIN: enter the 9 digits of your TIN']);
+  if(!nicOk(n))er.push(['pnic','NIC number: enter 12 digits, or 9 digits followed by V']);
+  let rec=null;
+  if(!er.length){if(t===TEST.tin&&n===TEST.nicNew)rec={tin:t,name:'Nimali Perera',email:TEST.email};else if(t===TEST.tinNoEmail&&n===TEST.nicOld)rec={tin:t,name:'Kasun Fernando',email:''};else er.push(['ptin','This TIN and NIC do not match an IRD record. Check both and try again.']);}
+  if(showErrors(er)){pinRec=rec;S.pinRec=rec;save();location.hash='#pinrecord';}};
+const maskMail=m=>m.replace(/^(.).*(@.*)$/,'$1••••••$2');
+pages.pinrecord=()=>{const r=pinRec||S.pinRec;if(!r){location.hash='#pin';return '';}const hasMail=!!r.email;return `<div class="wrap narrow">${crumbs(['TIN services','tin'],'Get a PIN')}<h1>Get a PIN</h1><div id="errbox"></div>
+ <div class="recordcard"><div style="display:flex;gap:8px;align-items:center;color:var(--success);font-weight:600;margin-bottom:6px">${I('checkc')}We found your TIN</div><dl style="margin:0">${kv('TIN',fmtTin(r.tin))}${kv('Name',r.name)}<div class="rowkv"><dt>Email on record</dt><dd style="${hasMail?'':'color:var(--error)'}">${hasMail?maskMail(r.email):'No email on record'}</dd></div></dl></div>
+ <form id="frm" novalidate>${field('pmob','Contact number',{value:'0771234567',type:'tel'})}
+ <fieldset class="field" id="f-mode" style="border:0;padding:0"><legend class="lbl" style="font-weight:600;padding:0;margin-bottom:8px">How do you want your PIN?</legend><div class="grid g2">
+  ${hasMail?`<label class="opt"><input type="radio" name="mode" value="email"><span><strong>Email</strong><span class="small muted">To ${maskMail(r.email)}</span></span></label>`:`<div class="opt disabled"><span><strong class="muted">Email</strong><span class="small muted">Not available. No email on your record</span></span></div>`}
+  <label class="opt"><input type="radio" name="mode" value="post" ${hasMail?'':'checked'}><span><strong>Post</strong><span class="small muted">To your postal address</span></span></label></div>
+  <span class="msg" id="mode-m">${I('error')}<span></span></span></fieldset>
+ <div id="modebox"></div>
+ <div class="btnrow split">${backBtn()}<button class="btn primary">Request PIN ${I('arrow')}</button></div></form>
+ ${hasMail?`<div class="note" style="margin-top:20px">${I('mail')}<div><strong>No access to this email?</strong><div class="small">Choose Post, or email ci@ird.gov.lk with your TIN and a copy of your NIC to change it.</div></div></div>`:`<div class="note" style="margin-top:20px">${I('mail')}<div><strong>Want email next time?</strong><div class="small">Email ci@ird.gov.lk with your TIN and a copy of your NIC to add your email.</div></div></div>`}</div>`;};
+pages.pinrecord.after=()=>{const r=pinRec||S.pinRec;if(!r)return;const box=document.getElementById('modebox');
+  let addr='yes',proof='utility_bill.pdf';
+  const draw=()=>{const m=radioVal('mode');
+    if(m==='email')box.innerHTML=field('pmail','Type this email in full',{hint:'So we know it is yours',type:'email',value:r.email});
+    else if(m==='post')box.innerHTML=`<div class="addrbox"><h3 style="font-size:20px">Is this your postal address?</h3><div style="display:flex;gap:12px;align-items:center;margin:8px 0 14px">${I('home')}<div><div class="small muted">Address on your IRD record</div><strong style="font-size:18px">24 Temple Road, Nugegoda 10250</strong></div></div>
+      <div class="grid g2"><label class="opt"><input type="radio" name="addr" value="yes" ${addr==='yes'?'checked':''}><span><strong>Yes</strong><span class="small muted">Post the PIN to this address</span></span></label><label class="opt"><input type="radio" name="addr" value="no" ${addr==='no'?'checked':''}><span><strong>No</strong><span class="small muted">I want to use a new address</span></span></label></div>
+      ${addr==='no'?`<h3 style="margin-top:18px">New postal address</h3><div class="grid g2" style="gap:0 16px">${field('nstreet','House number and street',{value:'12 Lake Drive'})}${field('ntown','Town or city',{value:'Kandy'})}${field('npostal','Postal code',{inputmode:'numeric',value:'20000'})}${select('ndistrict','District',Object.keys(DISTRICTS),'Kandy')}</div>
+       ${uploadBox('nproof','Proof of the new address, PDF','One of: utility bill, bank statement or pass book, or Grama Niladhari certificate',proof,true)}<div class="note ok" style="margin-top:8px">${I('info')}<div><strong>Your record is updated too</strong><div class="small">The IRD checks your proof, updates your address and posts the PIN there.</div></div></div>`:''}</div>`;
+    else box.innerHTML='';
+    box.querySelectorAll('input[name=addr]').forEach(x=>x.onchange=()=>{addr=x.value;draw();});
+    const np=document.getElementById('nproof');if(np)np.onchange=()=>{const f=np.files[0];if(!f)return;if(!/\.pdf$/i.test(f.name)){proof='';draw();showErrors([['nproof',`${f.name} is not supported. Upload a PDF.`]]);return;}proof=f.name;draw();};
+    box.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{proof='';draw();});};
+  document.querySelectorAll('input[name=mode]').forEach(x=>x.onchange=draw);draw();
+  document.getElementById('frm').onsubmit=e=>{e.preventDefault();const m=radioVal('mode');const er=[];
+    if(!mobOk(val('pmob')))er.push(['pmob','Contact number: enter 10 digits starting with 07']);
+    if(!m)er.push(['mode','Choose how you want your PIN']);
+    if(m==='email'){const em=val('pmail');if(!mailOk(em))er.push(['pmail','Email: type the email in full, like name@example.com']);else if(em.toLowerCase()!==r.email)er.push(['pmail',`This does not match ${maskMail(r.email)}. Choose Post, or contact ci@ird.gov.lk to change your email.`]);}
+    if(m==='post'&&addr==='no'){if(!val('nstreet'))er.push(['nstreet','House number and street: this field is required']);if(!val('ntown'))er.push(['ntown','Town or city: this field is required']);if(!/^\d{5}$/.test(val('npostal')))er.push(['npostal','Postal code: enter 5 digits']);if(!val('ndistrict'))er.push(['ndistrict','District: choose your district']);if(!proof)er.push(['nproof','Proof of address: upload a PDF']);}
+    if(showErrors(er)){S.pinMode=m;S.pinNewAddr=(m==='post'&&addr==='no')?`${val('nstreet')}, ${val('ntown')} ${val('npostal')}`:'';save();location.hash=m==='email'?'#pinsent':'#pinpost';}};
+};
+pages.pinsent=()=>{const r=S.pinRec||{email:TEST.email};return `<div class="wrap narrow">${crumbs(['TIN services','tin'],'PIN sent')}<div class="card" style="text-align:center"><div class="ok-ic" style="margin:0 auto 12px">${I('mail')}</div><h1>PIN sent</h1><p>We sent your PIN to ${esc((r.email||'').replace(/^(.).*(@.*)$/,'$1•••$2'))}. It should arrive in a few minutes.</p></div>
+ <h2>What next</h2><ol class="nums"><li>Check your email, including spam.</li><li>Sign in to e-Services with your TIN and PIN.</li></ol>
+ <div class="btnrow"><a class="btn primary" href="#signin">Sign in</a><a class="btn secondary" href="#home">Return to home</a></div></div>`;};
+pages.pinpost=()=>`<div class="wrap narrow">${crumbs(['TIN services','tin'],'Request received')}<div class="card" style="text-align:center"><div class="ok-ic" style="margin:0 auto 12px">${I('check')}</div><h1>Request received</h1><p class="muted" style="margin:0">Your PIN request acknowledgement number</p><div class="ack">26112900456</div><p class="small muted">Keep this number.</p></div>
+ <h2>What next</h2><ol class="nums"><li>${S.pinNewAddr?`The IRD checks your proof, updates your address and posts your PIN to ${esc(S.pinNewAddr)}.`:'The IRD posts your PIN to the address on your IRD record.'}</li><li>Need it sooner? From the next working day, email pr@ird.gov.lk with your TIN, this number and a copy of your NIC or passport.</li></ol>
+ <div class="note">${I('mail')}<div><strong>Want your PIN by email next time?</strong><div class="small">Email ci@ird.gov.lk with your TIN and a copy of your NIC to add your email.</div></div></div>
+ <div class="btnrow"><a class="btn primary" href="#home">Return to home</a><a class="btn secondary" href="#contact">Contact the IRD</a></div></div>`;
+
+/* ---- help pages ---- */
+pages.contact=()=>`<div class="wrap narrow">${crumbs('Contact')}<h1>Contact the IRD</h1><div class="grid">
+ ${[['phone','Call centre 1944','Monday to Friday 9.00 am to 7.00 pm, Saturday 9.00 am to 1.00 pm. Have your NIC ready.'],['user','Visit an IRD office','Register at any IRD office, or visit the Taxpayer Services Unit at the head office, Monday to Friday 8.30 am to 4.00 pm. Bring your NIC.'],['mail','Email','Change your details: ci@ird.gov.lk. Registration and PIN by post: pr@ird.gov.lk.'],['pin','Write to the IRD','Department of Inland Revenue, Sir Chittampalam A. Gardiner Mawatha, Colombo 02.']].map(([ic,t,d])=>`<div class="card" style="display:flex;gap:16px">${I(ic)}<div><h3>${t}</h3><p class="muted" style="margin:0">${d}</p></div></div>`).join('')}</div>
+ <div class="btnrow">${backBtn()}<a class="btn secondary" href="#faq">Read the FAQ</a></div></div>`;
+pages.info=()=>`<div class="wrap narrow">${crumbs('Information')}<h1>About TIN registration</h1>
+ <h2>What is a TIN?</h2><p>A TIN is the number the IRD uses to identify a taxpayer.</p>
+ <h2>Official rules</h2><ul><li>Every resident aged 18 or over must register. IRD notice of December 2023.</li><li>A TIN certificate is needed to open a bank account and for 7 other transactions from 1 April 2027. IRD notice SEC/PN/IT/2026/06.</li></ul>
+ <h2>Official documents</h2><ul><li>Taxpayer Guidelines for Registration and Update, 2026</li><li>Notice on registration of resident persons, December 2023</li><li>Notice SEC/PN/IT/2026/06, 5 November 2026</li></ul>
+ <div class="btnrow">${backBtn()}<a class="btn primary" href="#intro">Start registration</a></div></div>`;
+pages.faq=()=>`<div class="wrap narrow">${crumbs('FAQ')}<h1>Frequently asked questions</h1>
+ ${[['Do I need a TIN?','Every resident aged 18 or over must register, as the IRD notice of December 2023 states.'],['Does it cost anything?','No. Registering for a TIN is free.'],['Which registration type should I choose?','Most choose INDIVIDUAL LOCAL. Each type has a short explanation.'],['Which documents do I need?','A PDF of both sides of your NIC, or a passport if you are a foreign national. Proof of address only if your address is different from your NIC.'],['The site says I am already registered. What can I do?','Use Find my TIN, or call 1944 with your NIC number.'],['What is the PIN?','The PIN lets you sign in to e-Services. It comes by email with your TIN certificate, or you can request it with Get a PIN.'],['Can I register at an office?','Yes, at any IRD office. Bring your NIC.']].map(([q,a])=>`<details class="card" style="padding:16px 20px;margin-bottom:10px"><summary style="font-weight:600;cursor:pointer">${q}</summary><p style="margin:10px 0 0">${a}</p></details>`).join('')}
+ <div class="btnrow"><a class="btn primary" href="#intro">Start registration</a><a class="btn secondary" href="#contact">Contact the IRD</a></div></div>`;
+pages.notices=()=>`<div class="wrap narrow">${crumbs('Notices')}<h1>Notices</h1>
+ ${NOTICES.map(n=>`<article class="notice ${n.imp?'important':''}"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><span class="tag2 ${n.imp?'imp':''}">${n.tag}</span><span class="small muted">${n.date}</span></div><h3>${n.title}</h3><p class="muted" style="margin:0">${n.text}</p>${n.link?`<p style="margin:8px 0 0"><a class="link" href="#${n.link[1]}">${n.link[0]}</a></p>`:''}</article>`).join('')}</div>`;
+
+/* ---------------- router ---------------- */
+function render(){
+  route=(location.hash||'#home').slice(1).split('?')[0]||'home';
+  if(!pages[route])route='home';
+  dropOpen=false;
+  renderHeader();
+  const app=document.getElementById('app');
+  app.innerHTML=pages[route]();
+  if(pages[route].after)pages[route].after();
+  document.title=(app.querySelector('h1')?.textContent||'Home')+' | IRD TIN Services Demo';
+}
+let lastRoute=null;
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);document.getElementById('app').focus({preventScroll:true});});
+render();
+</script>
+</body>
+</html>
