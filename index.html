@@ -230,6 +230,73 @@ footer a{color:#fff}
   header.top .wrap{flex-wrap:wrap;padding:12px 24px}
   nav.main ul{overflow-x:auto;justify-content:flex-start}
 }
+nav.main a{white-space:nowrap}
+#app:focus{outline:none;box-shadow:none}
+@media (max-width:600px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  header.top .wrap{flex-wrap:wrap;align-items:center;gap:8px 2px;padding:10px 16px 12px;min-height:0}
+  header.top .spacer{display:none}
+  .logo{flex:1 0 calc(100% - 130px);gap:10px;min-width:0}
+  .logo .seal{width:38px;height:38px;font-size:10px;flex:none}
+  .logo strong{font-size:15px;white-space:normal;line-height:1.2}
+  .logo small{display:block;font-size:11px;white-space:nowrap;margin-top:2px}
+  .hlink{width:40px;height:40px;padding:0;justify-content:center;flex:none}
+  .bell{width:40px}
+  .hlink .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .lang{margin-right:auto}
+  .lang button{padding:5px 11px;font-size:14px}
+  .signin{padding:6px 12px;font-size:14px}
+  .drop{width:calc(100vw - 32px);right:-2px}
+  nav.main ul{scrollbar-width:none;padding:0 8px}
+  nav.main ul::-webkit-scrollbar{display:none}
+  nav.main a{padding:12px 10px}
+  main{padding:20px 0 40px}
+  h1{font-size:26px}
+  h2{font-size:20px;margin:24px 0 10px}
+  .lead{font-size:16px}
+  .card{padding:18px}
+  .hero .wrap{padding:40px 16px 44px}
+  .hero h1{font-size:30px;margin-bottom:18px}
+  .search input{height:52px;font-size:16px}
+  .search svg{top:16px}
+  .g2,.g3{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr);gap:12px}
+  .tile{padding:16px;min-height:0}
+  .svc{padding:18px 20px}
+  .steps li{font-size:11px;line-height:1.3}
+  .rowkv{grid-template-columns:1fr;gap:2px}
+  .rowkv dd{overflow-wrap:anywhere}
+  .apptbl .thead{display:none}
+  .apptbl .trow{grid-template-columns:1fr!important;gap:8px}
+  .apptbl .trow span::before{content:attr(data-l);display:block;font-size:13px;color:var(--text-2)}
+  .upload{flex-wrap:wrap}
+  .upload .grow{flex:1 1 calc(100% - 40px)}
+  .upload .filebtn,.upload button,.upload label{margin-left:34px}
+  .revsec,.notice,.recordcard,.addrbox{padding:16px 18px}
+  .ack{font-size:28px}
+  .btnrow{gap:10px}
+  .btnrow.split .btn{flex:1;padding:0 16px}
+  .field input[type=text],.field input[type=email],.field input[type=tel],.field input[type=password],.field select{font-size:16px}
+  .choices{gap:8px}
+  dialog{padding:22px;border-radius:20px}
+  footer .main{gap:28px;padding:32px 16px}
+  footer img{height:170px}
+}
+@media (max-width:380px){
+  .wrap{padding:0 12px}
+  header.top .wrap{padding:10px 12px 12px}
+  .lang button{padding:5px 8px;font-size:13.5px}
+  .signin{padding:6px 10px}
+  .g4{gap:10px}
+  .tile{padding:14px}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat{padding:12px;gap:10px}
+  .cat .ic{width:34px;height:34px}
+}
+@media (max-width:340px){
+  .g4{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -318,8 +385,8 @@ function renderHeader(){
   document.getElementById('hdr').innerHTML=`
    <a class="logo" href="#home" aria-label="Inland Revenue Department, home"><span class="seal">IRD</span><span><strong>Inland Revenue Department</strong><small>Sri Lanka, redesign concept</small></span></a>
    <span class="spacer"></span>
-   <a class="hlink" href="#info">${I('info')}Information</a>
-   <a class="hlink" href="#contact">${I('phone')}Contact</a>
+   <a class="hlink hl-info" href="#info">${I('info')}<span class="t">Information</span></a>
+   <a class="hlink hl-contact" href="#contact">${I('phone')}<span class="t">Contact</span></a>
    <div class="bellwrap">
      <button class="bell" id="bell" aria-label="Notifications, 3 new" aria-expanded="${dropOpen}" ${onNotices?'disabled':''}>${I('bell')}<span class="badge">3</span></button>
      ${dropOpen&&!onNotices?`<div class="drop" role="region" aria-label="Latest notices"><div class="dh"><strong>Notifications</strong><span class="pill">3 new</span></div>
@@ -644,9 +711,9 @@ pages.account=()=>{if(!S.signedTin){location.hash='#signin';return '';}return `<
   <div class="card"><p class="muted" style="margin:0">Your TIN</p><div class="ack" style="font-size:30px">${fmtTin(S.signedTin)}</div><p class="small muted">Registered as INDIVIDUAL LOCAL</p><button class="btn primary" id="cert">${I('file')}Download TIN certificate</button></div>
   <div class="card"><h3>Your PIN</h3><p class="small muted">Your PIN lets you sign in to e-Services. Never share it.</p></div>
   <div class="card"><h3>Your details</h3><p class="small">24 Temple Road, Nugegoda 10250<br>nimali.test@example.com, 077 XXX 4567</p></div></div>
- <h2>Your applications</h2><div class="card" style="padding:8px 24px">
-  <div class="rowkv" style="grid-template-columns:1.4fr 1fr 1fr 1.6fr;font-weight:600;color:var(--text-2)"><span>Application</span><span>Acknowledgement number</span><span>Submitted</span><span>Status</span></div>
-  <div class="rowkv" style="grid-template-columns:1.4fr 1fr 1fr 1.6fr"><span>Taxpayer Registration</span><span>26112900123</span><span>Sample date</span><span>Approved, certificate and PIN emailed</span></div></div>
+ <h2>Your applications</h2><div class="card apptbl" style="padding:8px 24px">
+  <div class="rowkv thead" style="grid-template-columns:1.4fr 1fr 1fr 1.6fr;font-weight:600;color:var(--text-2)"><span>Application</span><span>Acknowledgement number</span><span>Submitted</span><span>Status</span></div>
+  <div class="rowkv trow" style="grid-template-columns:1.4fr 1fr 1fr 1.6fr"><span data-l="Application">Taxpayer Registration</span><span data-l="Acknowledgement number">26112900123</span><span data-l="Submitted">Sample date</span><span data-l="Status">Approved, certificate and PIN emailed</span></div></div>
  <h2>Other e-Services</h2><div class="grid g3">${['File your returns','Check your tax balance and transaction history','Pay taxes','Request a refund','Lodge an appeal or an objection','Request a clearance certificate'].map(t=>`<div class="card" style="padding:16px 20px"><strong>${t}</strong><div class="small muted">Not in this prototype</div></div>`).join('')}</div>
  <dialog id="dlg" aria-labelledby="dlgt"><h2 id="dlgt" style="margin-top:0">Your TIN certificate</h2><div class="upload ok">${I('file')}<div class="grow"><strong>TIN_certificate_${S.signedTin}.pdf</strong><div class="small muted">Your certificate is ready to save or print.</div></div></div>
   <p class="small muted">Banks can check it with Verify Authenticity of Certificate.</p><div class="btnrow" style="justify-content:flex-end"><button class="btn secondary" id="dclose">Close</button><button class="btn primary" id="dsave">Save PDF</button></div></dialog></div>`;};
